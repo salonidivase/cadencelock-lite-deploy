@@ -49,6 +49,7 @@
             <button class="mode-tab" id="verifyTab" role="tab" aria-selected="false">02&nbsp; Verify</button>
           </div>
 
+          <form id="captureForm" autocomplete="off" novalidate>
           <div class="field-group" id="passphraseGroup">
             <label for="passphrase">CREATE PASSPHRASE <span>USE 4–32 CHARACTERS</span></label>
             <input id="passphrase" type="password" minlength="4" maxlength="32" autocomplete="new-password" placeholder="Choose a memorable passphrase">
@@ -71,10 +72,11 @@
           </div>
 
           <div class="action-row">
-            <button class="primary-btn" id="actionBtn" disabled><span id="actionText">Enter a passphrase to begin</span><span>↗</span></button>
+            <button class="primary-btn" id="actionBtn" type="button" disabled><span id="actionText">Enter a passphrase to begin</span><span>↗</span></button>
             <button class="text-btn" id="clearBtn" type="button">CLEAR INPUT</button>
           </div>
           <div class="feedback" id="feedback" role="status" aria-live="polite">Enter a passphrase above to begin enrollment.</div>
+          </form>
         </article>
 
         <article class="panel cadence-panel">
@@ -102,7 +104,7 @@
 
         <article class="panel result-panel">
           <div class="section-index">04 / AUTHENTICATION RESULT</div><h2>Access decision</h2>
-          <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">—</strong><span>MATCH SCORE</span></div></div>
+          <div class="score-ring" id="scoreRing"><div><output id="scoreValue" aria-live="polite">—</output><span>MATCH SCORE</span></div></div>
           <div class="result-status" id="resultStatus">AWAITING VERIFICATION</div>
           <p id="resultDescription">Your similarity score will appear after an authentication attempt.</p>
         </article>

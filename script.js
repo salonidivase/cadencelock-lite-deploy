@@ -6,7 +6,7 @@
   const $ = (id) => document.getElementById(id);
 
   const ui = {
-    passphrase: $("passphrase"), typing: $("typingInput"), enrollTab: $("enrollTab"),
+    form: $("captureForm"), passphrase: $("passphrase"), typing: $("typingInput"), enrollTab: $("enrollTab"),
     verifyTab: $("verifyTab"), action: $("actionBtn"), actionText: $("actionText"),
     clear: $("clearBtn"), feedback: $("feedback"), tolerance: $("tolerance"),
     toleranceValue: $("toleranceValue"), normalized: $("normalizedMode"),
@@ -207,6 +207,9 @@
     }
     updateAction();
   });
+
+  // Prevent accidental form navigation/submission; this app is client-side only.
+  ui.form.addEventListener("submit", event => event.preventDefault());
 
   // Each accepted printable key contributes exactly one timestamp.
   // Modifier keys (Shift, Ctrl, Alt, Meta) are not printable and are ignored.
