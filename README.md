@@ -4,6 +4,8 @@ A behavioural-authentication demo built with **Vanilla HTML, CSS and JavaScript*
 
 ![CadenceLock dashboard preview](docs/cadencelock-deployment-preview.png)
 
+![alt text](<Screenshot 2026-12-20 205448.png>)
+![alt text](<Screenshot 2026-12-20 205721.png>)
 *Dashboard preview captured from the successful Vercel deployment. The preview shows the initial, not-yet-enrolled state.*
 
 ## Features
