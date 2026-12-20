@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d16">
+  <title>CadenceLock — Keystroke Authenticator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CadenceLock home"><span class="brand-mark">C</span><span>CADENCE<span class="brand-light">LOCK</span><small>BEHAVIOURAL ACCESS SYSTEM</small></span></a>
+    <div class="top-status"><span class="pulse"></span> LOCAL SYSTEM <span class="version">V1.0 / LITE</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> SCRIPT WARS 2026 · MISSION 01</div>
+        <h1>Your rhythm.<br><span>Your identity.</span></h1>
+        <p class="hero-copy">A passphrase is only half the secret. CadenceLock learns the rhythm behind every keystroke to add a behavioural layer to authentication.</p>
+      </div>
+      <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span>⌁</span><small>CADENCE<br>ENGINE</small></div>
+        <i class="orbit-dot dot-a"></i><i class="orbit-dot dot-b"></i><i class="orbit-dot dot-c"></i>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="System overview">
+      <article class="stat-card"><span class="stat-label">PROFILE STATUS</span><strong id="profileStatus">NOT ENROLLED</strong><span class="stat-foot"><i class="status-dot" id="profileDot"></i><span id="profileHint">No rhythm profile found</span></span></article>
+      <article class="stat-card"><span class="stat-label">ENROLLMENT SAMPLES</span><strong id="sampleCount">0 <em>/ 3</em></strong><span class="stat-foot">Consecutive rhythm captures</span></article>
+      <article class="stat-card"><span class="stat-label">AUTHENTICATION MODE</span><strong id="modeLabel">NORMALIZED</strong><span class="stat-foot">Relative rhythm comparison</span></article>
+    </section>
+
+    <section class="workspace">
+      <div class="main-column">
+        <article class="panel auth-panel">
+          <div class="panel-heading">
+            <div><div class="section-index">01 / ACCESS CONTROL</div><h2 id="modeTitle">Enroll your rhythm</h2><p id="modeDescription">Create a passphrase and type it three times to establish your baseline.</p></div>
+            <span class="mode-chip" id="modeChip">ENROLLMENT</span>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Authentication mode">
+            <button class="mode-tab active" id="enrollTab" role="tab" aria-selected="true">01&nbsp; Enroll</button>
+            <button class="mode-tab" id="verifyTab" role="tab" aria-selected="false">02&nbsp; Verify</button>
+          </div>
+
+          <div class="field-group" id="passphraseGroup">
+            <label for="passphrase">CREATE PASSPHRASE <span>USE 4–32 CHARACTERS</span></label>
+            <input id="passphrase" type="password" minlength="4" maxlength="32" autocomplete="new-password" placeholder="Choose a memorable passphrase">
+            <div class="field-note"><span class="tiny-lock">▣</span> Your passphrase and rhythm profile stay in this browser.</div>
+          </div>
+
+          <div class="capture-box">
+            <div class="capture-top"><label for="typingInput" id="typingLabel">TYPE YOUR PASSPHRASE</label><span id="captureState"><i class="status-dot"></i> WAITING FOR INPUT</span></div>
+            <div class="typing-wrap">
+              <input id="typingInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing here…" disabled>
+              <span class="input-corner">⌨</span>
+            </div>
+            <div class="capture-meta"><span id="charCount">0 characters</span><span>PASTE DISABLED&nbsp; · &nbsp;KEY REPEAT IGNORED</span></div>
+          </div>
+
+          <div class="progress-area">
+            <div class="progress-label"><span id="progressText">SAMPLE 0 OF 3</span><span id="progressPercent">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="sample-dots" id="sampleDots"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-btn" id="actionBtn" disabled><span id="actionText">Enter a passphrase to begin</span><span>↗</span></button>
+            <button class="text-btn" id="clearBtn" type="button">CLEAR INPUT</button>
+          </div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite">Enter a passphrase above to begin enrollment.</div>
+        </article>
+
+        <article class="panel cadence-panel">
+          <div class="panel-heading compact">
+            <div><div class="section-index">02 / RHYTHM ANALYSIS</div><h2>Live cadence</h2><p>Expected baseline vs. your current keystroke intervals.</p></div>
+            <span class="live-tag"><i></i> LIVE</span>
+          </div>
+          <div class="legend"><span><i class="legend-dot expected"></i> EXPECTED</span><span><i class="legend-dot actual"></i> ACTUAL</span><span class="legend-unit">INTERVAL · MS</span></div>
+          <div class="chart" id="cadenceChart"><div class="chart-empty"><span>⌁</span><p>Your rhythm visualisation will appear here</p><small>Complete a sample to see the timing pattern</small></div></div>
+          <div class="chart-footer"><span id="chartSummary">NO TIMING DATA</span><span>ONE BAR = ONE KEY GAP</span></div>
+        </article>
+      </div>
+
+      <aside class="side-column">
+        <article class="panel settings-panel">
+          <div class="section-index">03 / SECURITY SETTINGS</div><h2>Match sensitivity</h2><p>Set how much timing variation is acceptable during verification.</p>
+          <div class="tolerance-value"><strong id="toleranceValue">35%</strong><span>ALLOWED DEVIATION</span></div>
+          <input type="range" id="tolerance" min="5" max="80" value="35" step="5" aria-label="Allowed timing deviation">
+          <div class="range-labels"><span>STRICT</span><span>RELAXED</span></div>
+          <div class="setting-divider"></div>
+          <div class="setting-row"><div><strong>Normalized rhythm</strong><small>Compare relative timing pattern</small></div><label class="toggle"><input type="checkbox" id="normalizedMode" checked><span></span></label></div>
+          <div class="setting-row"><div><strong>Strict milliseconds</strong><small>Compare absolute typing speed</small></div><label class="toggle"><input type="checkbox" id="strictMode"><span></span></label></div>
+          <div class="setting-tip"><span>ⓘ</span><p>Higher allowed deviation makes matching more forgiving. Settings apply to the next verification.</p></div>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="section-index">04 / AUTHENTICATION RESULT</div><h2>Access decision</h2>
+          <div class="score-ring" id="scoreRing"><div><strong id="scoreValue">—</strong><span>MATCH SCORE</span></div></div>
+          <div class="result-status" id="resultStatus">AWAITING VERIFICATION</div>
+          <p id="resultDescription">Your similarity score will appear after an authentication attempt.</p>
+        </article>
+
+        <article class="panel history-panel">
+          <div class="history-heading"><div><div class="section-index">05 / ACTIVITY LOG</div><h2>Recent attempts</h2></div><span id="historyCount">0 / 5</span></div>
+          <div id="historyList" class="history-list"><div class="history-empty">No attempts recorded yet.</div></div>
+        </article>
+      </aside>
+    </section>
+    <footer><span>CADENCELOCK LITE <b>·</b> SCRIPT WARS 2026</span><span>BUILT WITH VANILLA HTML / CSS / JS</span><span>LOCAL-FIRST DEMO</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
